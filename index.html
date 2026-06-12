@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoPulse - Booking Service Motor Online Premium</title>
+    <meta name="description" content="Booking service motor online cepat, praktis, dan terpercaya dengan asisten chatbot pintar. Pantau status pengerjaan motor Anda secara real-time.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Glow Blobs -->
+    <div class="glow-blob glow-1"></div>
+    <div class="glow-blob glow-2"></div>
+    <div class="glow-blob glow-3"></div>
+
+    <!-- ═══════════════════════════════════════════
+         HEADER
+    ═══════════════════════════════════════════ -->
+    <header class="header">
+        <div class="container header-container">
+            <!-- Logo -->
+            <a href="#" class="logo" data-view="home">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>MOTO<span>PULSE</span></span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="nav" id="mainNav">
+                <a href="#" class="nav-link active" data-view="home">Beranda</a>
+                <a href="#" class="nav-link" data-view="booking" data-action="go-booking" id="navBookingLink">Booking</a>
+                <a href="#" class="nav-link" data-view="tracker" id="navTrackerLink" style="display:none;">Lacak Status</a>
+                <a href="#" class="nav-link" data-view="admin"   id="navAdminLink"   style="display:none;">Admin Panel</a>
+            </nav>
+
+            <!-- Header Auth Buttons -->
+            <div class="header-actions">
+                <!-- Guest State -->
+                <div id="authGuestGroup" style="display:flex;gap:10px;align-items:center;">
+                    <button class="btn btn-secondary btn-sm" id="btnHeaderLogin">Masuk</button>
+                    <button class="btn btn-primary btn-sm" id="btnHeaderRegister">Daftar</button>
+                </div>
+                <!-- Logged-in State -->
+                <div id="authLoggedGroup" class="auth-logged-group" style="display:none;">
+                    <span class="user-profile-tag">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span id="userNameDisplay">User</span>
+                    </span>
+                    <button class="btn btn-secondary btn-sm" id="btnLogout">Logout</button>
+                </div>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN CONTENT
+    ═══════════════════════════════════════════ -->
+    <main class="main-content">
+
+        <!-- ─── VIEW: HOME ─── -->
+        <section id="view-home" class="view-section active">
+            <!-- Hero -->
+            <div class="hero">
+                <div class="container hero-container">
+                    <div class="hero-content">
+                        <div class="badge">
+                            <span class="pulse-dot"></span>
+                            Premium Motorcycle Care
+                        </div>
+                        <h1>Servis Motor Tanpa Antre dengan <span>Teknologi Pintar</span></h1>
+                        <p class="hero-desc">MotoPulse menghadirkan layanan servis motor kelas atas dengan sistem booking online instan, pelacakan real-time, dan asisten AI yang siap merekomendasikan servis terbaik untuk motor kesayangan Anda.</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary btn-lg" data-action="go-booking">
+                                Mulai Booking
+                                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round"/></svg>
+                            </button>
+                            <button class="btn btn-secondary btn-lg" id="heroConsultBtn">Tanya MotoBot AI</button>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item"><span class="stat-val">15k+</span><span class="stat-lbl">Motor Servis</span></div>
+                            <div class="stat-item"><span class="stat-val">99%</span><span class="stat-lbl">Puas</span></div>
+                            <div class="stat-item"><span class="stat-val">4.9⭐</span><span class="stat-lbl">Rating</span></div>
+                        </div>
+                    </div>
+
+                    <div class="hero-image-container">
+                        <div class="hero-image-card">
+                            <div class="card-glow"></div>
+                            <div class="motor-vector-box"></div>
+                            <div class="floating-badge badge-top">
+                                <svg class="badge-icon icon-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                <div><p class="badge-title">Status: Montir Siap</p><p class="badge-subtitle">Estimasi 5 menit respon</p></div>
+                            </div>
+                            <div class="floating-badge badge-bottom">
+                                <svg class="badge-icon icon-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                <div><p class="badge-title">Garansi Layanan</p><p class="badge-subtitle">7 Hari setelah servis</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Overview -->
+            <div class="services-section container">
+                <div class="section-header">
+                    <h2>Paket Servis Premium Kami</h2>
+                    <p>Pilih tipe perawatan motor yang sesuai. Transparan, terstandardisasi, dan digaransi.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon-wrapper">
+                            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                        </div>
+                        <h3>Ganti Oli & Tune Up</h3>
+                        <p>Oli mesin premium multi-grade, busi, filter udara, dan karburator bersih kembali.</p>
+                        <div class="service-footer">
+                            <span class="price">Rp 85.000</span>
+                            <span class="duration">⏱ 30 Menit</span>
+                        </div>
+                        <button class="btn btn-secondary btn-block" data-action="go-booking">Pilih Layanan</button>
+                    </div>
+                    <div class="service-card popular">
+                        <div class="popular-tag">Paling Populer</div>
+                        <div class="service-icon-wrapper">
+                            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                        </div>
+                        <h3>Tune Up Lengkap</h3>
+                        <p>Busi, filter udara, karburator, setel rem, cek sistem injeksi, dan pelumasan menyeluruh.</p>
+                        <div class="service-footer">
+                            <span class="price">Rp 250.000</span>
+                            <span class="duration">⏱ 90 Menit</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" data-action="go-booking">Pilih Layanan</button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon-wrapper">
+                            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                        </div>
+                        <h3>Service Rem & Kelistrikan</h3>
+                        <p>Kampas rem, cek kabel & hidrolik, aki, starter, dan sistem lampu diperiksa menyeluruh.</p>
+                        <div class="service-footer">
+                            <span class="price">Rp 150.000</span>
+                            <span class="duration">⏱ 60 Menit</span>
+                        </div>
+                        <button class="btn btn-secondary btn-block" data-action="go-booking">Pilih Layanan</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features-section container">
+                <div class="section-header"><h2>Kenapa Servis di MotoPulse?</h2></div>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                        <h4>Tanpa Antrean Lama</h4>
+                        <p>Datang sesuai slot jam pilihan Anda. Motor langsung ditangani mekanik khusus.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                        <h4>Pelacakan Status Real-time</h4>
+                        <p>Lihat status pengerjaan motor Anda dari dashboard tracker, dari antrean hingga selesai.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                        <h4>Sparepart 100% Original</h4>
+                        <p>Hanya suku cadang original dengan jaminan uang kembali jika terbukti palsu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── VIEW: BOOKING ─── -->
+        <section id="view-booking" class="view-section container">
+            <div class="wizard-container card">
+                <div class="wizard-header">
+                    <h2>Form Booking Servis</h2>
+                    <p>Lengkapi formulir di bawah untuk memesan jadwal mekanik kami.</p>
+                    <div class="wizard-steps">
+                        <div class="step-indicator active" data-step="1"><span class="step-num">1</span><span class="step-title">Layanan</span></div>
+                        <div class="step-indicator" data-step="2"><span class="step-num">2</span><span class="step-title">Data Diri</span></div>
+                        <div class="step-indicator" data-step="3"><span class="step-num">3</span><span class="step-title">Jadwal</span></div>
+                        <div class="step-indicator" data-step="4"><span class="step-num">4</span><span class="step-title">Konfirmasi</span></div>
+                    </div>
+                </div>
+
+                <div class="wizard-form">
+                    <!-- STEP 1: Pilih Layanan -->
+                    <div class="form-step active" id="step1">
+                        <h3 class="step-subtitle">Pilih Jenis Layanan (bisa lebih dari satu)</h3>
+                        <div class="services-selection-list" id="servicesSelectionList"></div>
+                        <div class="selected-summary-sticky">
+                            <span><span id="selectedCount">0 layanan dipilih</span></span>
+                            <span class="total-temp-val" id="selectedTotal">Rp 0</span>
+                        </div>
+                        <div class="form-actions">
+                            <div></div>
+                            <button class="btn btn-primary" onclick="nextStep(2)">
+                                Lanjut Data Diri
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;margin-left:8px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: Data Pelanggan & Motor -->
+                    <div class="form-step" id="step2">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="custName">Nama Lengkap *</label>
+                                <input type="text" id="custName" class="form-control" placeholder="Nama Anda"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="custPhone">No. WhatsApp *</label>
+                                <input type="tel" id="custPhone" class="form-control" placeholder="08xxxxxxxxxx"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="custEmail">Email (opsional)</label>
+                                <input type="email" id="custEmail" class="form-control" placeholder="email@contoh.com"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="motorBrand">Merek Motor *</label>
+                                <select id="motorBrand" class="form-control">
+                                    <option value="" disabled selected>Pilih Merek</option>
+                                    <option>Honda</option><option>Yamaha</option><option>Suzuki</option>
+                                    <option>Kawasaki</option><option>Vespa</option><option>Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="motorModel">Model / Tipe *</label>
+                                <input type="text" id="motorModel" class="form-control" placeholder="cth: Beat, NMAX, Ninja 250"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="motorPlate">Nomor Plat *</label>
+                                <input type="text" id="motorPlate" class="form-control" placeholder="cth: B 1234 AB"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="motorYear">Tahun</label>
+                                <input type="number" id="motorYear" class="form-control" placeholder="cth: 2021" min="2000" max="2027"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="motorColor">Warna</label>
+                                <input type="text" id="motorColor" class="form-control" placeholder="cth: Hitam"/>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-secondary" onclick="prevStep(1)">Kembali</button>
+                            <button class="btn btn-primary" onclick="nextStep(3)">Lanjut Pilih Jadwal</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Jadwal -->
+                    <div class="form-step" id="step3">
+                        <div class="form-group">
+                            <label for="bookingDate">Pilih Tanggal Servis *</label>
+                            <input type="date" id="bookingDate" class="form-control"/>
+                        </div>
+                        <div class="form-group time-slots-group">
+                            <label>Pilih Jam Servis *</label>
+                            <div class="time-slots-grid" id="timeSlotsGrid"></div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-secondary" onclick="prevStep(2)">Kembali</button>
+                            <button class="btn btn-primary" onclick="nextStep(4)">Lanjut Konfirmasi</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: Konfirmasi -->
+                    <div class="form-step" id="step4">
+                        <h3 class="step-subtitle">Periksa Detail Booking Anda</h3>
+                        <div id="summaryContent"></div>
+                        <div class="alert-box alert-warning">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="alert-icon"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                            <p id="paymentAlertText">Pembayaran dilakukan langsung di lokasi saat servis. Silakan datang sesuai jadwal.</p>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-secondary" onclick="prevStep(3)">Kembali</button>
+                            <button class="btn btn-success btn-lg" onclick="submitBooking()">
+                                ✅ Konfirmasi & Buat Booking
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── VIEW: TRACKER ─── -->
+        <section id="view-tracker" class="view-section container">
+            <div class="tracker-header">
+                <h2>Riwayat Pemesanan & Pelacakan Servis</h2>
+                <p>Semua pemesanan Anda tersimpan di sini, lengkap dengan status pengerjaan real-time.</p>
+            </div>
+            <div class="card" style="padding:16px 20px;margin-bottom:18px;">
+                <strong>Riwayat pemesanan</strong>
+                <div style="color:var(--text-muted);margin-top:6px;">Pilih salah satu booking di panel samping untuk melihat detail dan progres status.</div>
+            </div>
+            <div class="tracker-layout">
+                <!-- Sidebar -->
+                <div class="tracker-sidebar card">
+                    <h3>Riwayat Pemesanan Anda</h3>
+                    <div class="booking-cards-list" id="bookingCardsList"></div>
+                </div>
+                <!-- Detail Panel -->
+                <div class="tracker-main card" id="trackerMainPanel">
+                    <div class="empty-state" style="padding:60px 24px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                        <p>Pilih booking di samping untuk melihat detail.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── VIEW: ADMIN ─── -->
+        <section id="view-admin" class="view-section container">
+            <div class="tracker-header">
+                <h2>🛠 Admin Dashboard — MotoPulse</h2>
+                <p>Lihat riwayat pemesanan pelanggan dan konfirmasi status pengerjaan.</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card card">
+                    <span class="stat-icon icon-orange">🛠</span>
+                    <div><div class="stat-number" id="adminTotalBookings">0</div><div class="stat-label">Total Booking</div></div>
+                </div>
+                <div class="admin-stat-card card">
+                    <span class="stat-icon icon-yellow">⏳</span>
+                    <div><div class="stat-number" id="adminPendingBookings">0</div><div class="stat-label">Menunggu Konfirmasi</div></div>
+                </div>
+                <div class="admin-stat-card card">
+                    <span class="stat-icon icon-purple">⚙</span>
+                    <div><div class="stat-number" id="adminProgressBookings">0</div><div class="stat-label">Sedang Servis</div></div>
+                </div>
+                <div class="admin-stat-card card">
+                    <span class="stat-icon icon-green">✅</span>
+                    <div><div class="stat-number" id="adminDoneBookings">0</div><div class="stat-label">Selesai</div></div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="admin-table-container card">
+                <div class="table-header-bar">
+                    <h3>Riwayat Pemesanan Pelanggan</h3>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <input type="text" class="form-control form-control-sm" id="adminSearch" placeholder="🔍 Cari nama / ID / plat..." style="width:220px;"/>
+                        <select class="form-control form-control-sm" id="adminStatusFilter" style="width:180px;">
+                            <option value="all">Semua Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="progress">In Progress</option>
+                            <option value="done">Selesai</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Pelanggan</th>
+                                <th>Motor</th>
+                                <th>Jadwal</th>
+                                <th>Status</th>
+                                <th>Harga</th>
+                                <th>Mekanik</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody">
+                            <tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:32px;">Belum ada data booking.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+    <footer class="footer-bottom">
+        <div class="container footer-container">
+            <p>&copy; 2026 MotoPulse Premium Garage. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Syarat & Ketentuan</a>
+                <a href="#">Kebijakan Privasi</a>
+                <a href="#">Hubungi Kami</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════
+         CHATBOT WIDGET
+    ═══════════════════════════════════════════ -->
+    <div class="chatbot-widget" id="chatbotWidget">
+        <button class="chatbot-trigger" id="chatbotTrigger" aria-label="Buka Chat MotoBot">
+            <span class="notification-badge" id="chatBadge">1</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+            </svg>
+        </button>
+        <!-- Chat Window -->
+        <div class="chat-window card" id="chatWindow" style="display:none;">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="bot-avatar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div>
+                        <h4>MotoBot AI</h4>
+                        <p>Asisten Virtual MotoPulse</p>
+                    </div>
+                </div>
+                <button class="btn-close-chat" id="closeChatBtn" aria-label="Tutup Chat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <div class="chat-quick-replies">
+                <button class="quick-reply-btn">💰 Cek Harga</button>
+                <button class="quick-reply-btn">📅 Cara Booking</button>
+                <button class="quick-reply-btn">🕐 Jam Buka</button>
+                <button class="quick-reply-btn">📍 Lokasi</button>
+                <button class="quick-reply-btn">👨‍🔧 Info Mekanik</button>
+            </div>
+
+            <div class="chat-input-bar">
+                <input type="text" id="chatInput" placeholder="Ketik pesan..." autocomplete="off"/>
+                <button class="btn-send-msg" id="chatSendBtn" aria-label="Kirim Pesan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Hero Consult Button → opens chatbot
+        document.getElementById('heroConsultBtn').addEventListener('click', () => {
+            const chatWindow = document.getElementById('chatWindow');
+            const badge      = document.getElementById('chatBadge');
+            APP.chatOpen = true;
+            chatWindow.style.display = 'flex';
+            if (badge) badge.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
